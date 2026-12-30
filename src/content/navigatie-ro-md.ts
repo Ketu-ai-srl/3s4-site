@@ -32,6 +32,7 @@ import { OPERATOR, type Operator } from "@/lib/operator";
 import { LIMBI_3S_MD } from "./navigatie-en";
 import {
   ADRESA_CONECTARE_PLATFORMA,
+  ADRESA_REPREZENTANT_RO,
   ANTET,
   PALETA,
   SERTAR,
@@ -237,6 +238,11 @@ export function navigatieRoMd(canale: Canale = CANALE, operator: Operator | null
       copyright: { detinator: "3S Scan Store Solve", mentiune: "", drepturi: "Toate drepturile rezervate." },
       urmariti: "",
       retele: [],
+      reprezentant: {
+        nume: "Adria Doc Management",
+        href: ADRESA_REPREZENTANT_RO,
+        calitate: ", reprezentantul unic al 3S în România",
+      },
     },
     bara: {
       eticheta: "Contact",

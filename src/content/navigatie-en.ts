@@ -19,6 +19,7 @@ import { CANALE, randNumarWhatsApp, type Canale } from "./canale";
 import { caleMd, type CheieMd } from "./juridic/md/registru";
 import {
   ADRESA_CONECTARE_PLATFORMA,
+  ADRESA_REPREZENTANT_RO,
   PALETA,
   seVede,
   type CaiExistente,
@@ -260,6 +261,11 @@ export function navigatieEn(canale: Canale = CANALE, cai: CaiExistente = CAI_EXI
       urmariti: "",
       retele: [],
       legaturaLocala: INFORMATII_LEGALE_EN,
+      reprezentant: {
+        nume: "Adria Doc Management",
+        href: ADRESA_REPREZENTANT_RO,
+        calitate: ", the sole representative of 3S in Romania",
+      },
       setariCookie: "Cookie settings",
     },
     bara: {

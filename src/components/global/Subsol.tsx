@@ -132,6 +132,30 @@ export default function Subsol({ navigatie = NAVIGATIE_RO, cai = CAI_EXISTENTE }
   // PAGINII, deci in afara elementului cu `lang` al legaturii. Campul e optional si lipseste din contractul romanesc:
   // acolo nu se scrie nimic.
   const glosa = locala !== null && "glosa" in locala && typeof locala.glosa === "string" && locala.glosa !== "" ? locala.glosa : null;
+  // Randurile editiei din blocul drepturilor (reprezentantul din Romania, legatura locala) stau intr-un singur loc al
+  // arborelui: pe contractul romanesc, fara niciunul, locul ramane `null`, ca inainte (proba de invarianta RO).
+  const reprezentant = SUBSOL.reprezentant;
+  const randuriEditie =
+    locala === null && reprezentant === undefined ? null : (
+      <>
+        {reprezentant === undefined ? null : (
+          <p data-reprezentant="">
+            <a href={reprezentant.href} className={s.legaturaRand}>
+              {reprezentant.nume}
+            </a>
+            {reprezentant.calitate}
+          </p>
+        )}
+        {locala === null ? null : (
+          <p>
+            <Link href={locala.href ?? "/"} className={s.legatura} lang={locala.lang} hrefLang={locala.hrefLang}>
+              {locala.text}
+            </Link>
+            {glosa === null ? null : <span data-glosa-locala="">{" (" + glosa + ")"}</span>}
+          </p>
+        )}
+      </>
+    );
   // Grila are 5 coloane de legaturi pe contractul romanesc (fara coloana de canale si fara atribut de stil);
   // pe un contract cu canale, numarul de coloane trece prin variabila CSS. Atributul lipseste cu totul pe contractul
   // romanesc: un `style` nedefinit ar intra totusi in datele paginii (masurat pe proba de invarianta RO).
@@ -230,14 +254,7 @@ export default function Subsol({ navigatie = NAVIGATIE_RO, cai = CAI_EXISTENTE }
           <div className={s.drepturi}>
             <p>{randDrepturi(an, SUBSOL.copyright)}</p>
             <p>{SUBSOL.copyright.drepturi}</p>
-            {locala !== null ? (
-              <p>
-                <Link href={locala.href ?? "/"} className={s.legatura} lang={locala.lang} hrefLang={locala.hrefLang}>
-                  {locala.text}
-                </Link>
-                {glosa === null ? null : <span data-glosa-locala="">{" (" + glosa + ")"}</span>}
-              </p>
-            ) : null}
+            {randuriEditie}
             {/* Retragerea consimtamantului, pe orice pagina (felia seo-geo-gdpr, plan S4 §9): numai
                 cand analitica e pornita, fiindca altfel n-ar avea ce setari sa deschida. */}
             {stareAnalitica().activa ? <SetariCookie className={s.setariCookie} {...textSetari} /> : null}

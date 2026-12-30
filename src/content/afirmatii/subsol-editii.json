@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ro-md-reprezentant-unic",
+    "text": "Adria Doc Management, reprezentantul unic al 3S în România",
+    "unde": "src/content/navigatie-ro-md.ts",
+    "stare": "confirmat",
+    "sursa": "cererea de legaturi trimisa owner-ului (30.12.2026) si raspunsul lui Marian Negru din 30.12.2026: „da, pune reprezentantul unic, pe ambele site-uri”; aceeasi calitate e afisata pe adriadoc.com, citit la 30.12.2026",
+    "confirmat_de": "Marian Negru (owner), 2026-12-30, prin dispecerul feliei 168",
+    "data": "2026-12-30"
+  },
+  {
+    "id": "en-sole-representative-romania",
+    "text": "Adria Doc Management, the sole representative of 3S in Romania",
+    "unde": "src/content/navigatie-en.ts",
+    "stare": "confirmat",
+    "sursa": "cererea de legaturi trimisa owner-ului (30.12.2026) si raspunsul lui Marian Negru din 30.12.2026: „da, pune reprezentantul unic, pe ambele site-uri”; aceeasi calitate e afisata pe adriadoc.com, citit la 30.12.2026",
+    "confirmat_de": "Marian Negru (owner), 2026-12-30, prin dispecerul feliei 168",
+    "data": "2026-12-30"
+  }
+]

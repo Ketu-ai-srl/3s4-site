@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, test } from './ajutor/baza'
 import { mediuProfil3sMd, pornesteCopia3sMd, type Copie3sMd } from './ajutor/copie-3s-md'
+import { martoriLegaturiGrup, problemeLegaturiGrup } from './ajutor/legaturi-grup'
 import { RADACINA } from './ajutor/proiect'
 import { numarAfisat } from '../../src/content/canale'
 import { ECHIVALENTE } from '../../src/content/echivalente'
@@ -310,6 +311,21 @@ test('fiecare cale din harta de site: lang, Content-Language, fara formulare, fa
   expect(verificate).toBe(cai.length)
   // Controlul pentru cerinta numarului pe paginile de contact: ambele sunt in harta, deci au fost masurate.
   for (const c of PAGINI_CONTACT) expect(cai, c).toContain(c)
+  expect(probleme).toEqual([])
+})
+
+test('legaturile spre grupul partenerului (felia 168): subsolul fiecarei cai din harta si al paginilor de negasit, fraza de pe /ro', async () => {
+  test.setTimeout(180_000)
+  expect(martoriLegaturiGrup()).toEqual([])
+  const probleme: string[] = []
+  const masoara = async (cale: string, status: number) => {
+    const r = await servit(cale)
+    if (r.status !== status) probleme.push(cale + ': status ' + r.status)
+    for (const x of problemeLegaturiGrup(r.html, editiaCaii(cale).lang === 'ro' ? 'ro' : 'en', cale === '/ro')) probleme.push(cale + ': ' + x)
+  }
+  expect(cai).toContain('/ro')
+  for (const cale of cai) await masoara(cale, 200)
+  for (const cale of ['/nu-exista-proba', '/ro/nu-exista-proba']) await masoara(cale, 404)
   expect(probleme).toEqual([])
 })
 

@@ -4,6 +4,7 @@ import type { Page } from '@playwright/test'
 import { expect, test } from './ajutor/baza'
 import { mediuProfil3sComRo, pornesteCopia3sComRo, type Copie3sComRo, type Mutatie } from './ajutor/copie-3s-com-ro'
 import { asteaptaHidratarea } from './ajutor/hidratare'
+import { martoriLegaturiGrup, problemeLegaturiGrup } from './ajutor/legaturi-grup'
 import { RADACINA } from './ajutor/proiect'
 import { abateriWhatsApp, legaturaProba, MARCAJ, texteEn, texteRoMd } from './ajutor/whatsapp-ro'
 import { BAZA_RUNDA_3, ETICHETA_CU_MASURARE, MASURARE, ancore, faraEvadari, formePolitete, scripturi, texteCap } from './ajutor/juridic-servit'
@@ -294,6 +295,27 @@ test('zero legaturi de apel (decizia 56): in HTML-ul servit al fiecarei pagini c
   }
   console.log('[acceptanta-3s-com-ro] pagini masurate pentru schema de apel: ' + masurate)
   expect(masurate).toBe(2 * PERECHI.length)
+  expect(probleme).toEqual([])
+})
+
+test('legaturile spre grupul partenerului (felia 168): subsolul fiecarei cai din harta si al paginilor de negasit, fraza de pe /', async () => {
+  test.setTimeout(180_000)
+  expect(martoriLegaturiGrup()).toEqual([])
+  const harta = await (await fetch(copie.baza + '/sitemap.xml')).text()
+  const caiHarta = [...harta.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1].trim()).pathname)
+  const deMasurat = [...new Set([...caiHarta, ...PERECHI.flatMap((p) => [p.ro, p.en])])]
+  expect(deMasurat).toContain('/')
+  expect(deMasurat.length).toBeGreaterThan(20)
+  const probleme: string[] = []
+  const masoara = async (cale: string, asteptat: number) => {
+    const r = await fetch(copie.baza + cale, { redirect: 'manual' })
+    if (r.status !== asteptat) probleme.push(cale + ': status ' + r.status)
+    const limba = cale === PREFIX_EN || cale.startsWith(PREFIX_EN + '/') ? 'en' : 'ro'
+    for (const x of problemeLegaturiGrup(await r.text(), limba, cale === '/')) probleme.push(cale + ': ' + x)
+  }
+  for (const cale of deMasurat) await masoara(cale, 200)
+  await masoara('/nu-exista-proba', 404)
+  console.log('[acceptanta-3s-com-ro] pagini masurate pentru legaturile grupului: ' + (deMasurat.length + 1))
   expect(probleme).toEqual([])
 })
 

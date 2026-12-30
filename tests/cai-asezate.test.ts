@@ -1101,6 +1101,7 @@ const EXCEPTII: Readonly<Record<string, string>> = {
   "Subsol.tsx: <a> href": "ramura esteExterna (mailto, https)",
   "Subsol.tsx: <a> posta.href ?? undefined": "posta (mailto)",
   "Subsol.tsx: <a> r.href ?? undefined": "retele sociale (https)",
+  "Subsol.tsx: <a> reprezentant.href": "site-ul reprezentantului din Romania (https)",
   "Consimtamant.tsx: <Politica> legaturi.cookie":
     "proprietate a lui Politica, care traduce",
   "Consimtamant.tsx: <Politica> legaturi.confidentialitate":

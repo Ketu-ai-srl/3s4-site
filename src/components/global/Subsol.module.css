@@ -165,6 +165,19 @@
   line-height: inherit;
 }
 
+/* Legatura din mijlocul unui rand de text (reprezentantul din Romania): subliniata, ca sa nu se deosebeasca de restul
+   randului numai prin culoare. */
+.legaturaRand {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legaturaRand:focus-visible {
+  outline: 2px solid var(--color-albastru);
+  outline-offset: 2px;
+}
+
 /* "Setari cookie-uri" (felia seo-geo-gdpr): un buton cu aspect de legatura, in randul drepturilor,
    12 px `cerneala-3` (4,74:1), subliniat la hover; exista numai cand analitica e pornita. */
 .setariCookie {

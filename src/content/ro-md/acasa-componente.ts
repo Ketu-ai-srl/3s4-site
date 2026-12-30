@@ -75,6 +75,8 @@ export const FUNCTIONALITATI_RO_MD: ContinutFunctionalitatiAcasa = {
   // scaneaza partenerul, grupul Adria Arhivare din Romania, nu platforma (afirmatia ro-md-partener-adria-hartie).
   subtitlu:
     "3S Scan Store Solve: în trei pași ajungi de la fișierele încărcate la răspuns și la documentul din care provine. Ai arhiva pe hârtie? O preia și o scanează partenerul nostru, grupul Adria Arhivare din România.",
+  // Felia 168 (decizia Marian 30.12.2026): numele partenerului duce la site-ul lui.
+  legaturaSubtitlu: { text: "Adria Arhivare", href: "https://adriaarhivare.ro/" },
   final: {
     // acasa.ts:479, :481; tinta e ghidul G3, pe perechea lui /ro. Fraza numeste ce compara pagina: numai Google Drive
     // (Box AI a ramas in fisa, nu pe pagina).

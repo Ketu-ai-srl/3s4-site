@@ -487,3 +487,15 @@
     min-height: 154.8px;
   }
 }
+
+/* Legatura din subtitlu (felia 168): subliniata, in culoarea textului. Fara clasa proprie: congruenta. */
+.subtitlu a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.subtitlu a:focus-visible {
+  outline: 2px solid var(--color-albastru);
+  outline-offset: 2px;
+}

@@ -13,6 +13,8 @@ vi.mock('@/lib/analitica', async (original) => ({
 
 import Antet from '../src/components/global/Antet'
 import Subsol, { esteExterna } from '../src/components/global/Subsol'
+import { subtitluCuLegatura } from '../src/components/functionalitati-acasa/FunctionalitatiAcasa'
+import { FUNCTIONALITATI_RO_MD } from '../src/content/ro-md/acasa-componente'
 import BaraMobil from '../src/components/canale/BaraMobil'
 import SetariCookie from '../src/components/consimtamant/SetariCookie'
 import { TEXT_LEGATURA_SUBSOL } from '../src/components/consimtamant/semnal'
@@ -423,6 +425,35 @@ describe('contractul RO-MD (navigatie-ro-md.ts, planul valului §11 pct. 2b)', (
     expect(html).toContain('>WhatsApp: +373 ')
     expect(html).not.toContain('<form')
     expect(html).not.toContain(SUBSOL.insigne[0].text)
+  })
+})
+
+describe('reprezentantul din Romania si partenerul pentru hartie (felia 168)', () => {
+  const rand = (navigatie?: Parameters<typeof Subsol>[0]['navigatie']) =>
+    /<p data-reprezentant="">.*?<\/p>/.exec(renderToStaticMarkup(createElement(Subsol, navigatie ? { navigatie } : {})))?.[0] ?? ''
+  const text = (html: string) => html.replace(/<[^>]+>/g, '')
+
+  it('randul din subsol, pe ambele editii: numele e legatura, fara nofollow; contractul romanesc vechi nu are rand', () => {
+    const ro = rand(navigatieRoMd(CANALE_3S_MD))
+    const en = rand(navigatieEn(CANALE_3S_MD, CAI_EXISTENTE))
+    expect(text(ro)).toBe('Adria Doc Management, reprezentantul unic al 3S în România')
+    expect(text(en)).toBe('Adria Doc Management, the sole representative of 3S in Romania')
+    for (const html of [ro, en]) {
+      expect(html).toMatch(/<a href="https:\/\/adriadoc\.com\/"[^>]*>Adria Doc Management<\/a>/)
+      expect(html).not.toContain('nofollow')
+    }
+    expect(rand()).toBe('')
+  })
+
+  it('subtitlul de pe start: numai numele partenerului e legatura, iar textul ramane acelasi', () => {
+    const html = renderToStaticMarkup(createElement('p', null, subtitluCuLegatura(FUNCTIONALITATI_RO_MD)))
+    expect(text(html)).toBe(FUNCTIONALITATI_RO_MD.subtitlu)
+    expect(html.match(/<a /g)).toHaveLength(1)
+    expect(html).toMatch(/<a href="https:\/\/adriaarhivare\.ro\/"[^>]*>Adria Arhivare<\/a>/)
+    // Martor: un fragment care nu e in text nu produce legatura.
+    expect(subtitluCuLegatura({ ...FUNCTIONALITATI_RO_MD, legaturaSubtitlu: { text: 'lipsa', href: 'https://exemplu.test/' } })).toBe(
+      FUNCTIONALITATI_RO_MD.subtitlu,
+    )
   })
 })
 

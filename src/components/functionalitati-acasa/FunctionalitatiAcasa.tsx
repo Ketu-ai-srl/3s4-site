@@ -28,6 +28,8 @@ import s from "./FunctionalitatiAcasa.module.css";
 export type ContinutFunctionalitatiAcasa = {
   titlu: string;
   subtitlu: string;
+  /** Un fragment al subtitlului care devine legatura externa (felia 168); `text` se scrie exact ca in subtitlu. */
+  legaturaSubtitlu?: { text: string; href: string };
   /** Pasii pentru partea vie implicita; nefolositi cand pagina da slotul `pasi`. */
   pasi?: PasFunctionalitate[];
   final: { fraza: string; buton: Legatura };
@@ -40,6 +42,21 @@ export type FunctionalitatiAcasaProps = {
   /** Partea vie a editiei (invelitoarea ei); lipsa = `PasiFunctionalitati` cu pasii din continut. */
   pasi?: ReactNode;
 };
+
+/** Subtitlul, cu fragmentul legat; fara legatura (sau cu un fragment care nu e in text) ramane textul simplu. */
+export function subtitluCuLegatura({ subtitlu, legaturaSubtitlu }: ContinutFunctionalitatiAcasa): ReactNode {
+  const i = legaturaSubtitlu === undefined ? -1 : subtitlu.indexOf(legaturaSubtitlu.text);
+  if (legaturaSubtitlu === undefined || i < 0) return subtitlu;
+  return (
+    <>
+      {subtitlu.slice(0, i)}
+      <a href={legaturaSubtitlu.href}>
+        {legaturaSubtitlu.text}
+      </a>
+      {subtitlu.slice(i + legaturaSubtitlu.text.length)}
+    </>
+  );
+}
 
 export default function FunctionalitatiAcasa({
   continut = FUNCTIONALITATI,
@@ -59,7 +76,7 @@ export default function FunctionalitatiAcasa({
           <h2 id="functionalitati-titlu" className={"t-h2-sectiune " + s.titlu}>
             {f.titlu}
           </h2>
-          <p className={"t-subtitlu-sectiune " + s.subtitlu}>{f.subtitlu}</p>
+          <p className={"t-subtitlu-sectiune " + s.subtitlu}>{subtitluCuLegatura(f)}</p>
         </Reveal>
 
         {pasi ?? (f.pasi ? <PasiFunctionalitati pasi={f.pasi} /> : null)}

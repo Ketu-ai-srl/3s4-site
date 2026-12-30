@@ -743,9 +743,17 @@ export type ContractSubsol = {
    * cerute in romana de legea Republicii Moldova). `lang` e limba textului, `hrefLang` a paginii tinta.
    */
   legaturaLocala?: LegaturaLocala | null;
+  /** Reprezentantul marcii in Romania, in randul de jos (felia 168, decizia Marian 30.12.2026); lipsa = fara rand. */
+  reprezentant?: RandReprezentant;
   /** Eticheta butonului de setari cookie; lipsa = textul de azi al butonului (romana). */
   setariCookie?: string;
 };
+
+/** Randul reprezentantului: numele firmei e legatura spre site-ul ei, iar calitatea urmeaza ca text simplu. */
+export type RandReprezentant = { nume: string; href: string; calitate: string };
+
+/** Site-ul reprezentantului din Romania (felia 168). */
+export const ADRESA_REPREZENTANT_RO = "https://adriadoc.com/";
 
 /** Legatura locala a subsolului (`ContractSubsol.legaturaLocala`): calea si limba tintei, in forma datelor. */
 export type LegaturaLocala = Legatura & { lang: string; hrefLang: string };
